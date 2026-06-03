@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Agenda Multimedia</title>
+    <link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body>
+    <header>
+        <h1>🚀 Mi Agenda Multimedia</h1>
+    </header>
+
+    <main class="container-dashboard">
+        <section class="calendar-section">
+            <div class="calendar-header">
+                <div>
+                    <button id="btn-prev">◀</button>
+                    <button id="btn-next">▶</button>
+                </div>
+                <h2 id="calendar-month-year">Agenda</h2>
+                <div class="view-selector">
+                    <button id="btn-vista-semana" class="active">Semana</button>
+                    <button id="btn-vista-mes">Mes</button>
+                </div>
+            </div>
+            
+            <div class="weekdays">
+                <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+            </div>
+            
+            <div id="calendar-matrix" class="calendar-matrix"></div>
+        </section>
+
+        <section class="music-section">
+            <h2>🎵 Mis Temazos (Spotify)</h2>
+            <form id="form-musica">
+                <input type="text" id="musica-titulo" placeholder="Nombre de la canción" required>
+                <input type="text" id="musica-artista" placeholder="Artista / Grupo" required>
+                <input type="url" id="musica-url" placeholder="Enlace de Spotify (opcional)">
+                <textarea id="musica-nota" placeholder="¿Por qué te mola esta canción?"></textarea>
+                <button type="submit">Añadir Canción</button>
+            </form>
+            <div id="lista-musica" class="grid-list"></div>
+        </section>
+    </main>
+
+    <div id="modal-agenda" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>📅 Añadir Cita para el <span id="fecha-seleccionada-texto"></span></h3>
+            <form id="form-agenda">
+                <input type="hidden" id="agenda-fecha">
+                <input type="text" id="agenda-titulo" placeholder="Título de la cita" required>
+                <div class="color-picker-wrapper">
+                    <label>Color de la tarjeta:</label>
+                    <input type="color" id="agenda-color" value="#6366f1">
+                </div>
+                <textarea id="agenda-notes" placeholder="Notas adicionales..."></textarea>
+                <button type="submit">Guardar Cita</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
