@@ -1,5 +1,5 @@
 const express = require('express');
-const path = require('path'); // <-- NUEVO: Necesario para gestionar rutas en el servidor de internet
+const path = require('path'); 
 require('dotenv').config();
 
 // Importamos la conexión de la base de datos
@@ -15,7 +15,6 @@ conectarDB();
 app.use(express.json());
 
 // Servir los archivos estáticos de la interfaz web (HTML, CSS, JS del Front)
-// Lo mejoramos con path.join para evitar fallos de rutas en la nube
 app.use(express.static(path.join(__dirname, 'public')));
 
 // --- CAPA DE RUTAS ---
@@ -26,9 +25,8 @@ app.use('/api/agenda', agendaRoutes);
 app.use('/api/musica', musicaRoutes); 
 // ---------------------
 
-// NUEVO: Ruta comodín para que cualquier petición que no sea de la API
-// devuelva siempre el index.html principal (evita errores 404 en el móvil)
-app.get('*', (req, res) => {
+// SOLUCIÓN AL ERROR: Captura cualquier otra ruta y sirve el index.html de forma segura
+app.use((req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
